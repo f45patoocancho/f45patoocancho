@@ -1,0 +1,181 @@
+
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>F45 Seongsu Ultimate Report</title>
+        <style>
+            @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+            
+            body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #000; font-family: 'Pretendard', sans-serif; overflow: hidden; }
+            
+            .story-container {
+                display: flex;
+                width: 100%;
+                height: 100%;
+                overflow-x: scroll;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            .story-container::-webkit-scrollbar { display: none; }
+
+            .slide {
+                flex: 0 0 100%;
+                width: 100%;
+                height: 100%;
+                scroll-snap-align: start;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 25px;
+                box-sizing: border-box;
+                position: relative;
+                background: linear-gradient(180deg, #121212 0%, #1e1e1e 100%);
+                color: white;
+            }
+
+            .progress-container {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                display: flex;
+                gap: 3px;
+                z-index: 10;
+            }
+            .progress-bar {
+                flex: 1;
+                height: 2px;
+                background-color: rgba(255, 255, 255, 0.3);
+                border-radius: 2px;
+                overflow: hidden;
+            }
+            .progress-fill {
+                height: 100%;
+                width: 0%;
+                background-color: #00a8ff;
+                transition: width 0.3s ease;
+            }
+            .progress-bar.active .progress-fill { width: 100%; }
+            .progress-bar.visited .progress-fill { width: 100%; }
+
+            h1 { font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 5px; color: #fff; line-height: 1.2; }
+            h2 { font-size: 22px; font-weight: 700; color: #00a8ff; margin-bottom: 25px; text-align: center; border-bottom: 2px solid #00a8ff; padding-bottom: 10px; display: inline-block;}
+            
+            .content-box { width: 100%; max-width: 400px; text-align: left; overflow-y: auto; max-height: 70vh; }
+            .content-item { 
+                background: rgba(255, 255, 255, 0.08); 
+                padding: 18px; 
+                border-radius: 12px; 
+                margin-bottom: 12px; 
+                font-size: 15px; 
+                line-height: 1.5;
+                border-left: 3px solid #444;
+            }
+            .content-item b { color: #81d4fa; display: block; margin-bottom: 4px; font-size: 16px; }
+
+            /* Cover Style */
+            .cover { background: #000; }
+            .cover h1 { font-size: 42px; color: #00a8ff; margin-bottom: 20px; }
+            .cover .subtitle { font-size: 18px; color: #888; text-align: center; margin-bottom: 40px; }
+            .cover .instruction { animation: blink 2s infinite; color: #fff; font-size: 14px; }
+
+            /* Last Slide Style */
+            .last h1 { color: #ff5252; font-size: 36px; }
+            
+            @keyframes blink { 50% { opacity: 0.5; } }
+        </style>
+    </head>
+    <body>
+        <div class="progress-container" id="progressContainer"></div>
+        <div class="story-container" id="storyContainer">
+    <div class="slide cover">
+                <h1>PROJECT<br>F45 SEONGSU<br>FINAL</h1>
+                <div class="subtitle">지분 5:5 공동법인 &<br>깔끔한 수익배분 플랜</div>
+                <div class="instruction">옆으로 넘겨서 정독하세요 👉</div>
+            </div><div class="slide"><h2>1. 현황 진단 (Status)</h2><div class="content-box"><div class="content-item"><b>📍 성수점 현재 스코어</b><br>- 회원 수: <b>180명</b> (서울 평균 160명 상회)<br>- 순수익: 월 약 1,000만 원 (비수기/방치)</div><div class="content-item"><b>📉 문제점 (Pain Point)</b><br>- 현 대표(농구선수/정치)의 운영 부재<br>- 마케팅/커뮤니티 케어 전무</div><div class="content-item"><b>🚀 기회 (Opportunity)</b><br>- 성수역 1번 출구 0초 거리 (압도적 입지)<br>- 주인만 바뀌면 <b>220명</b> 즉시 반등 가능</div></div></div><div class="slide"><h2>2. 임대차 조건 (Asset)</h2><div class="content-box"><div class="content-item"><b>🏢 계약 조건 (매우 우수)</b><br>- <b>10년 영업권 보장</b> (안정성 확보)<br>- 임대료 인상 <b>연 2% 이내</b> 제한</div><div class="content-item"><b>💎 가치 평가</b><br>- 인플레이션 방어 가능한 '착한 계약'<br>- 추후 매각 시 가장 강력한 세일즈 포인트</div></div></div><div class="slide"><h2>3. 총 투자금 (Cost)</h2><div class="content-box"><div class="content-item"><b>💰 총 소요액: 약 4억 3,125만 원</b></div><div class="content-item"><b>1️⃣ 권리금: 2억 5,000만</b><br>(시설비 + 회원 180명 영업권)</div><div class="content-item"><b>2️⃣ 보증금: 1억 5,000만</b><br>(건물주 예치, 100% 회수 자산)</div><div class="content-item"><b>3️⃣ 가맹비/예비비: 약 3,125만</b><br>(본사 가맹비 + 초기 운영비)</div></div></div><div class="slide"><h2>4. 자금 조달 (Funding)</h2><div class="content-box"><div class="content-item"><b>👨‍💼 승헌 (Main Investor)</b><br>- <b>현금 3.5억</b> 투입 (가수금 설정)<br>- 부족분: 신용대출 활용 (1금융권)</div><div class="content-item"><b>👩‍⚕️ 파트너 (Co-Founder)</b><br>- <b>청년창업/보증서 대출</b> 활용 (최대 1억)<br>- 소액 투자라도 태우면서 '오너십' 확보</div></div></div><div class="slide"><h2>5. 법인 구조 (Structure)</h2><div class="content-box"><div class="content-item"><b>⚖️ 지분율 5 : 5 (공동대표)</b><br>- 서류상 완벽한 동등 관계 설정<br>- 의사결정 및 소유권의 균형 유지</div><div class="content-item"><b>📝 별도 주주간 계약 (SHA)</b><br>- 지분은 5:5지만, <b>'실제 수익 배분'</b>은<br>별도의 계약(아래 로직)을 따름을 명시.</div></div></div><div class="slide"><h2>6. 수익 배분 [1단계]</h2><div class="content-box"><div class="content-item"><b>🎯 원금+이자 회수기 (약 13개월)</b><br>조건: 투자원금 + 법정이자(6%) 회수 전까지</div><div class="content-item"><b>💸 배분 방식</b><br>- <b>파트너:</b> 월 500만 원 (고정)<br>- <b>승헌:</b> 나머지 순수익 전액 (상환 우선)</div><div class="content-item"><b>💡 효과</b><br>- 투자 리스크를 최단기간에 제거<br>- 1년 조금 넘게 고생하면 내 돈은 다 뺌</div></div></div><div class="slide"><h2>7. 수익 배분 [2단계]</h2><div class="content-box"><div class="content-item"><b>🔥 이익 공유기 (회수 직후~)</b><br>조건: 원금 회수 완료 시점부터 바로 적용</div><div class="content-item"><b>💸 배분 방식</b><br>- <b>파트너 6 : 승헌 4</b></div><div class="content-item"><b>🎯 목적</b><br>- 복잡한 조건 없이 깔끔하게 정리<br>- 파트너에게 더 주고(60%) 확실하게<br>'사장 마인드' 장착시킴 (오토 수익 실현)</div></div></div><div class="slide"><h2>8. [상세] 연차별 수익 배분표</h2><div class="content-box"><div class="content-item">
+                <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:center;">
+                    <thead>
+                        <tr style="color:#aaa; border-bottom:2px solid #fff;">
+                            <th style="padding:6px;">구분</th>
+                            <th style="padding:6px;">승헌 순수익</th>
+                            <th style="padding:6px;">파트너 수입</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+        <tr style="background-color:rgba(255,255,255,0.05);">
+            <td style="padding:8px; border-bottom:1px solid #444;">1년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">29,280만<br><span style='font-size:11px; color:#ffeb3b'>(⚡원금 회수 집중)</span></td>
+            <td style="padding:8px; border-bottom:1px solid #444;">9,600만</td>
+        </tr>
+        
+        <tr style="background-color:transparent;">
+            <td style="padding:8px; border-bottom:1px solid #444;">2년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">16,640만<br><span style='font-size:11px; color:#00a8ff'>(✅회수완료 및 전환)</span></td>
+            <td style="padding:8px; border-bottom:1px solid #444;">22,240만</td>
+        </tr>
+        
+        <tr style="background-color:rgba(255,255,255,0.05);">
+            <td style="padding:8px; border-bottom:1px solid #444;">3년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">14,112만</td>
+            <td style="padding:8px; border-bottom:1px solid #444;">24,768만</td>
+        </tr>
+        
+        <tr style="background-color:transparent;">
+            <td style="padding:8px; border-bottom:1px solid #444;">4년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">14,112만</td>
+            <td style="padding:8px; border-bottom:1px solid #444;">24,768만</td>
+        </tr>
+        
+        <tr style="background-color:rgba(255,255,255,0.05);">
+            <td style="padding:8px; border-bottom:1px solid #444;">5년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">14,112만</td>
+            <td style="padding:8px; border-bottom:1px solid #444;">24,768만</td>
+        </tr>
+        
+        <tr style="background-color:transparent;">
+            <td style="padding:8px; border-bottom:1px solid #444;">6년차</td>
+            <td style="padding:8px; border-bottom:1px solid #444; color:#81d4fa;">14,112만</td>
+            <td style="padding:8px; border-bottom:1px solid #444;">24,768만</td>
+        </tr>
+        
+                    </tbody>
+                </table>
+                </div><div class="content-item"><b>💡 시뮬레이션 요약 (6년)</b><br>- <b>승헌:</b> 원금 회수 후 <b>순이익 +7.5억</b><br>- <b>파트너:</b> 6년간 <b>총 12.8억</b> (월평균 1,780만)<br>*2년차부터 파트너 수입 급증 구조</div></div></div><div class="slide"><h2>9. 마케팅 & 기술 (Growth)</h2><div class="content-box"><div class="content-item"><b>📣 마케팅 (파트너)</b><br>- 간호사 출신 트레이너 브랜딩<br>- 인스타 1일 1릴스 / 10초 챌린지</div><div class="content-item"><b>💻 기술 자동화 (승헌)</b><br>- 회원 영상 자동 분류/전송 봇 개발<br>- 예약/출석 데이터 기반 타겟 마케팅</div></div></div><div class="slide"><h2>10. 세금 & 출구 전략 (Exit)</h2><div class="content-box"><div class="content-item"><b>📉 절세 전략</b><br>- 3.5억은 '가수금'이므로 세금 없이 인출<br>- 이후 이익은 법인세(9~19%) 적용</div><div class="content-item"><b>🚪 4년 뒤 매각 (Goal)</b><br>- 임대 6년 남았을 때가 골든타임<br>- 권리금 + 회원 DB + 시스템 통매각</div></div></div><div class="slide last">
+                <h1>준비는 끝났다.</h1>
+                <div style="font-size: 20px; color: #fff; margin-bottom: 30px; text-align: center;">Just Do It.</div>
+                <div style="font-size: 16px; color: #ccc;">이 플랜이면 서로 윈윈입니다.<br>파트너에게 제안합시다.</div>
+            </div>
+        </div>
+        <script>
+            const container = document.getElementById('storyContainer');
+            const progressContainer = document.getElementById('progressContainer');
+            const totalSlides = document.querySelectorAll('.slide').length;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'progress-bar';
+                const fill = document.createElement('div');
+                fill.className = 'progress-fill';
+                bar.appendChild(fill);
+                progressContainer.appendChild(bar);
+            }
+
+            const bars = document.querySelectorAll('.progress-bar');
+            container.addEventListener('scroll', () => {
+                const index = Math.round(container.scrollLeft / window.innerWidth);
+                bars.forEach((bar, idx) => {
+                    if (idx < index) { bar.classList.add('visited'); bar.classList.remove('active'); }
+                    else if (idx === index) { bar.classList.add('active'); bar.classList.remove('visited'); }
+                    else { bar.classList.remove('active', 'visited'); }
+                });
+            });
+            bars[0].classList.add('active');
+        </script>
+    </body>
+    </html>
+    
