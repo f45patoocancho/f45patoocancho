@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>F45 성수 · 회원 케어</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --bg:#0E0F12; --surface:#181A1F; --raised:#21242B; --border:#2C2F37;
+    --text:#F2F3F5; --muted:#8A8F99; --faint:#5A5F6A;
+    --volt:#C8F23C; --warn:#FF8A4C; --injury:#FF5470; --blue:#7FD1FF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:"Pretendard",-apple-system,system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:40px;}
+  .bebas{font-family:"Bebas Neue",sans-serif;letter-spacing:.03em;}
+  header{position:sticky;top:0;z-index:30;background:rgba(14,15,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 18px 0;}
+  .brand{display:flex;align-items:baseline;gap:8px;}
+  .brand .logo{font-size:28px;line-height:.9;color:var(--volt);}
+  .brand .sub{font-size:12px;color:var(--muted);font-weight:600;}
+  .brand .today{margin-left:auto;font-size:12px;color:var(--faint);font-weight:600;}
+  .tabs{display:flex;gap:4px;margin-top:12px;}
+  .tab{flex:1;text-align:center;padding:11px 4px 13px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;position:relative;}
+  .tab.active{color:var(--text);border-bottom-color:var(--volt);}
+  .tab .badge{display:inline-block;min-width:17px;padding:1px 5px;margin-left:3px;font-size:10px;border-radius:9px;background:var(--injury);color:#fff;font-weight:800;vertical-align:top;}
+  .wrap{padding:16px 14px;}
+  .lead{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5;}
+  .lead b{color:var(--text);}
+
+  /* slots */
+  .slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;}
+  .slot{flex:0 0 auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 15px;text-align:center;cursor:pointer;transition:.15s;}
+  .slot.active{background:var(--volt);border-color:var(--volt);}
+  .slot .t{font-family:"Bebas Neue";font-size:24px;line-height:.95;}
+  .slot.active .t{color:#0E0F12;}
+  .slot .c{font-size:11px;color:var(--muted);font-weight:600;}
+  .slot.active .c{color:rgba(14,15,18,.7);}
+
+  /* attendance cards (list) */
+  .acard{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px;margin-bottom:9px;cursor:pointer;position:relative;}
+  .acard:active{transform:scale(.99);}
+  .av{width:56px;height:56px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:26px;color:#0E0F12;position:relative;overflow:hidden;}
+  .av .pin{position:absolute;bottom:3px;right:3px;font-size:9px;background:rgba(0,0,0,.55);color:#fff;padding:1px 4px;border-radius:4px;font-family:Pretendard;font-weight:700;}
+  .ainfo{flex:1;min-width:0;}
+  .ainfo .nm{font-weight:700;font-size:15px;}
+  .ainfo .meta{font-size:11px;color:var(--muted);margin-top:1px;}
+  .note-inline{margin-top:6px;font-size:12px;line-height:1.35;padding:5px 8px;border-radius:7px;background:rgba(255,84,112,.1);color:#ffb3c0;}
+  .note-inline.feat{background:rgba(127,209,255,.1);color:#bfe6ff;}
+  .pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap;}
+  .pill.exp{background:rgba(255,84,112,.18);color:#ff8095;}
+  .pill.soon{background:rgba(255,138,76,.18);color:var(--warn);}
+  .pill.ok{background:rgba(200,242,60,.14);color:var(--volt);}
+  .rightcol{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--injury);}
+
+  /* expiry tab */
+  .exgroup{margin-bottom:20px;}
+  .exhead{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:0 2px 9px;}
+  .exhead .n{font-family:"Bebas Neue";font-size:20px;}
+  .exrow{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:9px 11px;margin-bottom:7px;}
+  .exrow .sq{width:38px;height:38px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:18px;color:#0E0F12;}
+  .exrow .nm{font-weight:700;font-size:14px;flex:1;}
+  .exrow .dd{font-family:"Bebas Neue";font-size:21px;}
+  .exrow .sub{font-size:11px;color:var(--muted);}
+  .barL{border-left:3px solid var(--injury);}
+  .barW{border-left:3px solid var(--warn);}
+
+  /* gallery */
+  .search{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 13px;margin-bottom:14px;}
+  .search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px;font-family:inherit;}
+  .search input::placeholder{color:var(--faint);}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .gcard{background:var(--surface);border:1px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;position:relative;}
+  .gav{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:30px;color:#0E0F12;}
+  .gcard .gi{padding:6px 7px 8px;}
+  .gcard .gn{font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .gcard .gd{font-size:10px;color:var(--muted);margin-top:2px;}
+  .gdot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--injury);box-shadow:0 0 0 3px var(--surface);}
+
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:.2s;}
+  .scrim.show{opacity:1;pointer-events:auto;}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:480px;background:var(--raised);z-index:50;border-radius:20px 20px 0 0;transition:transform .26s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow-y:auto;}
+  .sheet.show{transform:translate(-50%,0);}
+  .grab{width:38px;height:4px;background:var(--faint);border-radius:3px;margin:10px auto 0;}
+  .shd{display:flex;gap:14px;align-items:center;padding:14px 20px 6px;}
+  .shd .sav{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:30px;color:#0E0F12;flex:0 0 auto;}
+  .shd h2{margin:0;font-size:21px;}
+  .shd .pm{color:var(--muted);font-size:12px;margin-top:3px;}
+  .rows{padding:12px 20px 26px;}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--border);font-size:14px;}
+  .row .k{color:var(--muted);}
+  .row .v{font-weight:600;text-align:right;}
+  .block{margin-top:12px;border-radius:12px;padding:12px 14px;}
+  .block .lab{font-size:11px;font-weight:800;letter-spacing:.04em;}
+  .block p{margin:6px 0 0;font-size:14px;line-height:1.5;}
+  .block.inj{background:rgba(255,84,112,.08);border:1px solid rgba(255,84,112,.25);}
+  .block.inj .lab{color:var(--injury);}
+  .block.feat{background:rgba(127,209,255,.08);border:1px solid rgba(127,209,255,.22);}
+  .block.feat .lab{color:var(--blue);}
+  .addbtn{margin-top:14px;width:100%;padding:13px;border:1px dashed var(--border);background:none;color:var(--muted);border-radius:11px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo bebas">F45 성수</span>
+    <span class="sub">회원 케어</span>
+    <span class="today" id="today"></span>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-v="class">오늘 수업</div>
+    <div class="tab" data-v="expiry">만료 관리<span class="badge" id="expbadge">0</span></div>
+    <div class="tab" data-v="gallery">회원 도감</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 오늘 수업 -->
+  <div id="class">
+    <p class="lead">수업 타임을 고르면 <b>예약자 카드</b>가 떠요. 사진·부상 주의·이용권 만료가 한눈에. 카드를 누르면 상세가 열립니다.</p>
+    <div class="slots" id="slots"></div>
+    <div id="attlist"></div>
+  </div>
+
+  <!-- 만료 관리 -->
+  <div id="expiry" class="hidden">
+    <p class="lead">글로폭스 종료일로 <b>자동 정렬</b>. 코치가 입력할 것 없이 늘 최신이에요. 재등록 연락 대상이 위로 모입니다.</p>
+    <div id="exlist"></div>
+  </div>
+
+  <!-- 회원 도감 -->
+  <div id="gallery" class="hidden">
+    <div class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F2F3F5" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" placeholder="회원 이름 검색" autocomplete="off">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="shd"><div class="sav" id="sav"></div><div><h2 id="sname"></h2><div class="pm" id="spm"></div></div></div>
+  <div class="rows">
+    <div class="row"><span class="k">이용권</span><span class="v" id="splan"></span></div>
+    <div class="row"><span class="k">종료일</span><span class="v" id="send"></span></div>
+    <div class="row"><span class="k">총 방문</span><span class="v" id="svis"></span></div>
+    <div id="sinj" class="block inj hidden"><div class="lab">⚠ 부상 · 주의</div><p id="sinjt"></p></div>
+    <div id="sfeat" class="block feat hidden"><div class="lab">회원 특징</div><p id="sfeatt"></p></div>
+    <button class="addbtn" onclick="alert('실제 앱: 폰 카메라가 열려 이 회원 키로 사진/영상이 바로 업로드됩니다.')">＋ 사진 / 영상 추가</button>
+  </div>
+</div>
+
+<script>
+const TODAY = new Date("2026-06-29");
+const tints=["#C8F23C","#7FD1FF","#FFB85C","#FF8FA3","#9D8CFF","#5EE0B0","#FFD466","#74E0E0","#F2A65C","#A0E86F"];
+const M = [{"id":1,"name":"연다인","phone":"010-****-0457","key":"01092840457","end":"2026-06-16","plan":"무제한","visits":45},{"id":2,"name":"마우림","phone":"010-****-7400","key":"01097257400","end":"2026-06-18","plan":"무제한","visits":18},{"id":3,"name":"김재형","phone":"010-****-7034","key":"01031107034","end":"2026-06-18","plan":"무제한","visits":240},{"id":4,"name":"김태욱","phone":"010-****-2877","key":"01034792877","end":"2026-06-19","plan":"무제한","visits":14},{"id":5,"name":"윤승준","phone":"010-****-0749","key":"01043140749","end":"2026-06-23","plan":"무제한","visits":63},{"id":6,"name":"장재균","phone":"010-****-1212","key":"01093941212","end":"2026-06-24","plan":"무제한","visits":54},{"id":7,"name":"노진성","phone":"010-****-2622","key":"01037922622","end":"2026-06-25","plan":"무제한","visits":22,"inj":"오른쪽 어깨 회전근개 — 오버헤드 동작 시 무게 제한"},{"id":8,"name":"이은진","phone":"010-****-8665","key":"01054488665","end":"2026-06-25","plan":"무제한","visits":20},{"id":9,"name":"이선민","phone":"010-****-0296","key":"01065590296","end":"2026-06-25","plan":"무제한","visits":215,"inj":"허리 디스크 이력 — 데드리프트/로우 시 코어 큐잉"},{"id":10,"name":"한현구","phone":"010-****-8617","key":"01053748617","end":"2026-06-25","plan":"무제한","visits":24},{"id":11,"name":"오은석","phone":"010-****-5739","key":"01028855739","end":"2026-07-08","plan":"무제한","visits":502,"feat":"502회 베테랑. 강도 높여도 OK, 폼 안정적"},{"id":12,"name":"조현석","phone":"010-****-1272","key":"01093311272","end":"2026-07-09","plan":"무제한","visits":576},{"id":13,"name":"이수민","phone":"010-****-0094","key":"01050310094","end":"2026-07-10","plan":"무제한","visits":685,"feat":"685회 최다출석. 케틀벨 폼 좋음"},{"id":14,"name":"조정민","phone":"010-****-4084","key":"01082274084","end":"2026-07-13","plan":"무제한","visits":407},{"id":15,"name":"유준재","phone":"010-****-0905","key":"01057350905","end":"2026-07-13","plan":"무제한","visits":8,"feat":"체험 8회차 — 분위기 적응 중, 동기부여 한마디 효과적"},{"id":16,"name":"정진성","phone":"010-****-9650","key":"01063059650","end":"2026-07-14","plan":"무제한","visits":115},{"id":17,"name":"성백현","phone":"010-****-5393","key":"01038645393","end":"2026-07-14","plan":"무제한","visits":116},{"id":18,"name":"전희나","phone":"010-****-5197","key":"01071405197","end":"2026-07-14","plan":"무제한","visits":69,"inj":"왼쪽 발목 인대 — 점프 착지 주의"},{"id":19,"name":"구지훈","phone":"010-****-4899","key":"01029054899","end":"2027-01-23","plan":"구독","visits":583},{"id":20,"name":"백승헌","phone":"010-****-4623","key":"01036124623","end":"2027-04-04","plan":"스태프","visits":40,"feat":"대표 · 코치"},{"id":21,"name":"이기찬","phone":"010-****-0765","key":"01088910765","end":"2027-04-05","plan":"스태프","visits":34,"feat":"대표"},{"id":22,"name":"이영철","phone":"010-****-1184","key":"01087581184","end":"2027-05-03","plan":"스태프","visits":0},{"id":23,"name":"박성재","phone":"010-****-9027","key":"01076539027","end":"2027-05-15","plan":"스태프","visits":3},{"id":24,"name":"노우정","phone":"010-****-6735","key":"01094856735","end":"2027-06-09","plan":"스태프","visits":6}];
+
+const tint=id=>tints[id%tints.length];
+const ini=n=>n.slice(-2);
+const dday=end=>Math.ceil((new Date(end)-TODAY)/(864e5));
+function statusPill(end){const d=dday(end);if(d<0)return{cls:"exp",txt:`만료 ${-d}일`};if(d<=14)return{cls:"soon",txt:`D-${d}`};return{cls:"ok",txt:"이용중"};}
+const byId=id=>M.find(m=>m.id===id);
+
+document.getElementById("today").textContent="오늘 "+`${TODAY.getMonth()+1}/${TODAY.getDate()} (월)`;
+
+// 오늘 수업 타임 (예약자 = 회원 id)
+const slots=[{t:"06:00",ids:[11,5,17,2]},{t:"07:00",ids:[9,18,13,7,15]},{t:"12:00",ids:[20,21]},{t:"18:00",ids:[7,16,11,3,9,14]},{t:"19:00",ids:[18,12,8,6,1]}];
+const slotsEl=document.getElementById("slots");let cur=0;
+slots.forEach((s,i)=>{const e=document.createElement("div");e.className="slot"+(i===3?" active":"");e.innerHTML=`<div class="t bebas">${s.t}</div><div class="c">${s.ids.length}명</div>`;e.onclick=()=>{cur=i;[...slotsEl.children].forEach(c=>c.classList.remove("active"));e.classList.add("active");renderAtt();};slotsEl.appendChild(e);});
+function renderAtt(){
+  const list=document.getElementById("attlist");list.innerHTML="";
+  slots[cur].ids.map(byId).forEach(m=>{
+    const st=statusPill(m.end);
+    const note=m.inj?`<div class="note-inline">⚠ ${m.inj}</div>`:(m.feat?`<div class="note-inline feat">${m.feat}</div>`:"");
+    const el=document.createElement("div");el.className="acard";
+    el.innerHTML=`<div class="av" style="background:${tint(m.id)}">${ini(m.name)}<span class="pin">사진</span></div>
+      <div class="ainfo"><div class="nm">${m.name}</div><div class="meta">${m.plan} · 방문 ${m.visits}회</div>${note}</div>
+      <div class="rightcol"><span class="pill ${st.cls}">${st.txt}</span>${m.inj?'<span class="dot"></span>':'<span></span>'}</div>`;
+    el.onclick=()=>openSheet(m);list.appendChild(el);
+  });
+}
+renderAtt();
+
+// 만료 관리
+function renderExpiry(){
+  const sorted=[...M].sort((a,b)=>new Date(a.end)-new Date(b.end));
+  const expired=sorted.filter(m=>dday(m.end)<0);
+  const soon=sorted.filter(m=>{const d=dday(m.end);return d>=0&&d<=14;});
+  document.getElementById("expbadge").textContent=expired.length+soon.length;
+  const wrap=document.getElementById("exlist");wrap.innerHTML="";
+  const grp=(title,color,arr,bar)=>{
+    if(!arr.length)return;
+    const g=document.createElement("div");g.className="exgroup";
+    g.innerHTML=`<div class="exhead" style="color:${color}"><span class="n bebas">${arr.length}</span> ${title}</div>`;
+    arr.forEach(m=>{const d=dday(m.end);const r=document.createElement("div");r.className="exrow "+bar;
+      r.innerHTML=`<div class="sq" style="background:${tint(m.id)}">${ini(m.name)}</div>
+        <div class="nm">${m.name}<div class="sub" style="font-weight:500">${m.plan} · ${m.end}</div></div>
+        <div class="dd" style="color:${color}">${d<0?`+${-d}`:`D-${d}`}</div>`;
+      r.onclick=()=>openSheet(m);g.appendChild(r);});
+    wrap.appendChild(g);
+  };
+  grp("이미 만료 — 재등록 연락",  "#ff8095", expired,"barL");
+  grp("2주 내 만료 — 연장 안내","#FF8A4C", soon,"barW");
+  const safe=sorted.filter(m=>dday(m.end)>14);
+  grp("여유","#8A8F99", safe,"");
+}
+renderExpiry();
+
+// 회원 도감
+const grid=document.getElementById("grid");
+function renderGrid(f=""){grid.innerHTML="";M.filter(m=>m.name.includes(f)).forEach(m=>{
+  const st=statusPill(m.end);const c=document.createElement("div");c.className="gcard";
+  c.innerHTML=`${m.inj?'<div class="gdot"></div>':''}<div class="gav" style="background:${tint(m.id)}">${ini(m.name)}</div>
+    <div class="gi"><div class="gn">${m.name}</div><div class="gd">${st.txt}</div></div>`;
+  c.onclick=()=>openSheet(m);grid.appendChild(c);});}
+renderGrid();
+document.getElementById("q").addEventListener("input",e=>renderGrid(e.target.value.trim()));
+
+// 상세 시트
+const scrim=document.getElementById("scrim"),sheet=document.getElementById("sheet");
+function openSheet(m){
+  document.getElementById("sav").textContent=ini(m.name);document.getElementById("sav").style.background=tint(m.id);
+  document.getElementById("sname").textContent=m.name;document.getElementById("spm").textContent=m.phone;
+  document.getElementById("splan").textContent=m.plan;
+  const st=statusPill(m.end);document.getElementById("send").textContent=`${m.end}  (${st.txt})`;
+  document.getElementById("svis").textContent=m.visits+"회";
+  const inj=document.getElementById("sinj");if(m.inj){inj.classList.remove("hidden");document.getElementById("sinjt").textContent=m.inj;}else inj.classList.add("hidden");
+  const ft=document.getElementById("sfeat");if(m.feat){ft.classList.remove("hidden");document.getElementById("sfeatt").textContent=m.feat;}else ft.classList.add("hidden");
+  scrim.classList.add("show");sheet.classList.add("show");
+}
+scrim.onclick=()=>{scrim.classList.remove("show");sheet.classList.remove("show");};
+
+// 탭
+document.querySelectorAll(".tab").forEach(t=>{t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");
+  ["class","expiry","gallery"].forEach(v=>document.getElementById(v).classList.toggle("hidden",v!==t.dataset.v));
+};});
+</script>
+</body>
+</html>
